@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>每日整理</title>
+<script src="ui/eagle-theme.js"></script>
+<script>document.documentElement.classList.add("is-booting");</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav-switch" role="tablist" aria-label="视图切换">
+      <button id="tabRun" class="nav-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="viewRun"><span class="tab-led" aria-hidden="true"></span>整理</button>
+      <button id="tabSettings" class="nav-tab" type="button" role="tab" aria-selected="false" aria-controls="viewSettings">设置</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="viewRun" class="view view-run is-active" role="tabpanel" aria-labelledby="tabRun">
+    <div id="widget" class="sq-shell widget" data-sq-r="22" data-sq-s="0.6" data-state="loading">
+      <div class="sq-clip">
+        <div class="widget-face">
+          <div class="readout-bay">
+            <div class="state-line" role="status" aria-live="polite">
+              <span class="state-dot" aria-hidden="true"></span>
+              <span id="stateLabel" class="state-label">扫描中</span>
+            </div>
+            <div class="matrix-wrap">
+              <svg id="matrixSvg" class="matrix-svg" role="img" aria-label="扫描中 0"></svg>
+            </div>
+          </div>
+          <div class="key-bay">
+            <div class="dial-wrap">
+              <svg id="dialSvg" class="dial-svg" viewBox="0 0 140 140" aria-hidden="true"></svg>
+              <button id="runToggle" class="hw-key" type="button" disabled aria-label="开始整理">整理</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+    </div>
+
+    <div class="sq-shell ledger-panel" data-sq-r="22" data-sq-s="0.6">
+      <div class="sq-clip">
+        <div class="ledger-head">最近</div>
+        <ul id="ledgerList" class="ledger-list" aria-live="polite"></ul>
+      </div>
+      <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+    </div>
+  </section>
+
+  <section id="viewSettings" class="view view-settings" role="tabpanel" aria-labelledby="tabSettings">
+    <div class="sq-shell set-card" data-sq-r="22" data-sq-s="0.6">
+      <div class="sq-clip">
+        <div class="set-row">
+          <div class="set-label-group">
+            <label class="set-label" for="enabled">每日自动整理</label>
+            <span id="saveToast" class="save-toast" aria-live="polite">已保存</span>
+          </div>
+          <label class="switch-wrap">
+            <input id="enabled" type="checkbox" aria-label="启用每日自动整理">
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="param-row" id="paramRow">
+          <div class="param-field">
+            <label for="scheduleTime">时间</label>
+            <span class="sq-shell mono-inp-shell" id="timeShell" data-sq-r="7" data-sq-s="0.6">
+              <span class="sq-clip">
+                <input id="scheduleTime" class="mono-inp" type="text" inputmode="numeric" maxlength="5" value="18:00" spellcheck="false" autocomplete="off" aria-label="每天运行时间">
+              </span>
+              <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+            </span>
+          </div>
+          <div class="param-field">
+            <label for="dailyLimit">上限</label>
+            <span class="sq-shell mono-inp-shell is-limit" id="limitShell" data-sq-r="7" data-sq-s="0.6">
+              <span class="sq-clip">
+                <input id="dailyLimit" class="mono-inp is-num" type="text" inputmode="numeric" maxlength="4" value="80" spellcheck="false" autocomplete="off" aria-label="单次自动上限，0 为不限">
+                <span id="limitUnit" class="inp-unit">张</span>
+              </span>
+              <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+    </div>
+
+    <div class="sq-shell scope-card" data-sq-r="22" data-sq-s="0.6">
+      <div class="sq-clip">
+        <div class="set-head">
+          <div class="scope-head-left">
+            <span class="set-title">整理目录</span>
+            <span id="scopeCount" class="scope-count">读取中</span>
+          </div>
+          <div class="scope-tools">
+            <button id="scopeSelectAll" class="tool-btn" type="button">全选</button>
+            <button id="scopeClearAll" class="tool-btn" type="button">清空</button>
+            <button id="scopeDefault" class="tool-btn" type="button">默认</button>
+            <button id="scopeRefresh" class="tool-btn" type="button">刷新</button>
+          </div>
+        </div>
+        <div id="folderTree" class="tree-list" role="group" aria-label="整理目录"></div>
+      </div>
+      <svg class="sq-stroke" aria-hidden="true"><path d=""></path></svg>
+    </div>
+  </section>
+</main>
+
+<script src="core.js"></script>
+<script src="plugin.js"></script>
+</body>
+</html>

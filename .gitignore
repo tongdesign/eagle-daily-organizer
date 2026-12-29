@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+__MACOSX/
+*.log
+window-state.json
+.eagle-ai-safety/
+node_modules/
+*.library/

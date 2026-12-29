@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>每日整理 v2.5.1 · 安装与使用</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F5F5F7;
+      --surface-2: #ECECEF;
+      --text: #1D1D1F;
+      --muted: #5E5E63;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #D71921;
+      --btn-bg: #1D1D1F;
+      --btn-ink: #FFFFFF;
+      --radius: 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A0A0A;
+        --surface: #121211;
+        --surface-2: #181816;
+        --text: #F5F5F3;
+        --muted: #8E8E8A;
+        --border: #262624;
+        --accent: #D71921;
+        --btn-bg: #F5F5F3;
+        --btn-ink: #0B0B0A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 76px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.84; }
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border-color: var(--btn-bg);
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      flex: none;
+    }
+    p { margin: 0 0 10px; font-size: 14px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .mini {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .mini span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+      margin-top: 10px;
+    }
+    a.inline {
+      color: var(--text);
+      text-underline-offset: 3px;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    details:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "+ ";
+      color: var(--muted);
+      font-family: ui-monospace, monospace;
+    }
+    details[open] summary::before { content: "− "; }
+    details p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-links {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    @media (max-width: 420px) {
+      .wrap { padding: 24px 14px 52px; }
+      .card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge"><span class="dot"></span>每日整理 · v2.5.1 · 专业镜头 V7.1</span>
+      <h1>安装与使用指南</h1>
+      <p class="lead">双击安装，无需写代码。自动生成可读命名、专业视觉注释与精准检索标签，支持目录白名单、每日单次上限防爆额度、异常自动熔断与纯净自定义规则引擎。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#steps">开始 3 步安装 ↓</a>
+        <a class="btn btn-ghost" href="设计规则编辑器.html">打开规则编辑器 →</a>
+      </div>
+    </header>
+
+    <section class="card" id="steps">
+      <h2><span class="num">1</span>解压并双击安装插件</h2>
+      <p>确保已完整解压整个压缩包，在访达 / 文件管理器中直接双击同目录下的 <code>每日整理安装包-2.5.1.eagleplugin</code> 完成安装。</p>
+      <p class="note">如果 Eagle 弹出“导入本地项目”窗口，直接取消即可；本安装包采用系统双击安装，不需要开发者导入。更新旧版会自动保留你原有的定时设置与处理记录。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>在 Eagle 中连接视觉模型</h2>
+      <p>打开 <strong>Eagle 偏好设置 → AI 模型</strong>，选择你的模型服务（例如通义千问），填写自己的 API Key，将 <code>qwen3.8-flash</code> 或其他视觉模型设为 <strong>默认视觉模型</strong>。</p>
+      <p>插件直接复用 Eagle 的模型配置，无需在插件中重复填密钥。若未配置默认视觉模型，在插件内点击主按键也会自动提示并打开 Eagle AI 设置。如需获取通义千问 API Key，可查看 <a class="inline" href="https://help.aliyun.com/zh/model-studio/get-api-key" target="_blank" rel="noopener">阿里云官方文档 ↗</a>。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span>确认目录范围，按需手动或开启每日定时</h2>
+      <div class="grid-2">
+        <div class="mini">
+          <strong>「设置」页：目录范围 + 单次上限</strong>
+          <span>先勾选要整理的目录（默认自动排除 <code>项目文件</code> 等工作稿目录，且显式排除优先，按素材库独立记忆）。开启「每日自动整理」后可设每天运行时间与单次上限（默认 <code>80 张</code>，填 <code>0</code> 不限），修改即自动保存。</span>
+        </div>
+        <div class="mini">
+          <strong>「整理」页：点阵读数 + 运行账本</strong>
+          <span>左侧点阵数字屏实时显示当前范围内待整理张数；右侧主按键一键开始/停止（立即中止当前请求）。下方「最近」账本区分手动/定时触发与达上限顺延张数，展开可看 Token 消耗、缓存命中率与失败明细并一键复制。</span>
+        </div>
+      </div>
+      <p class="note">首次体验建议先勾选一个 5–10 张图的小目录（或建临时素材库）试跑；若开启「每日自动整理」，定时任务也会按单次上限（默认 80 张）把勾选范围内的全部未整理图（含存量旧图）分批理完直至归零。</p>
+    </section>
+
+    <section class="card">
+      <h2>规则定位与跨行业自定义</h2>
+      <p>内置默认规则（专业镜头 V7.1）面向<strong>品牌与平面设计</strong>参考库（字体、图形、包装、版式、设计呈现、品牌案例），含 304 个受控词、高精目录 <code>1536px</code> 识图与 <code>qwen3.8-flash</code> 二轮审校。</p>
+      <p>如果你做<strong>摄影、UI、插画、建筑、3D 或工业设计</strong>等其他行业，请打开同目录的 <a class="inline" href="设计规则编辑器.html">设计规则编辑器.html</a>（内置「复制 AI 生成提示词」，填好行业即可生成三段规则）。放入自定义 <code>Eagle每日整理规则.json</code> 后，插件自动切换为<strong>纯净自定义引擎</strong>，不注入内置平面词表与审校，也放开新标签限制。</p>
+    </section>
+
+    <section class="card">
+      <h2>安全、防爆额度与备份说明</h2>
+      <ul>
+        <li><strong>透明白色素材保护</strong>：自动检测透明底白色 Logo / 字标 / SVG 并切换深中性灰（<code>#1C1C1E</code>）衬底再识图，避免白底合成变空白图。</li>
+        <li><strong>隐式 Prompt Caching 与透明记账</strong>：静态系统提示词同次运行字节完全一致，从第 2 张起命中兼容接口缓存，在「最近」账本直接显示 Token 与缓存比例。</li>
+        <li><strong>异常自动熔断 + 请求超时</strong>：欠费/额度不足、API Key 无效、模型或参数不兼容立即熔断，连续 3 次 429 限流熔断；单次请求 90 秒超时且点「停止」立即中止，不卡死界面。</li>
+        <li><strong>写入前自动备份与数据保护</strong>：写入前备份原名称、原备注与旧标签至当前素材库 <code>.eagle-ai-safety/items/</code>，完整保留你原有的手动备注与旧标签；手动编辑过 AI 注释后再删 <code>AI-已处理</code> 重跑也会安全保留原内容并在末尾换行追加。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>常见问题</h2>
+      <details>
+        <summary>「手动整理」和「每日自动整理」有什么区别？</summary>
+        <p>两者的扫描范围完全一致，都会处理当前勾选目录内所有尚未整理的图（含历史存量）。区别在于：手动整理会持续处理直到全部完成或你手动点击「停止」；每日定时受「单次上限」（默认 80 张）保护，单次超出上限的图片会自动顺延到下次定时（需到点时 Eagle 与插件运行、电脑唤醒、网络可用）。</p>
+      </details>
+      <details>
+        <summary>备份目录 <code>.eagle-ai-safety</code> 会占用很多文件吗？如何清理或撤回？</summary>
+        <p>插件每次写入前会在当前 <code>.library/.eagle-ai-safety/</code> 下保存每张素材的原数据快照（<code>items/</code>）与注释追踪（<code>annotations/</code>）。万张以上超大素材库会累积数万个小 JSON 文件；若你使用 iCloud / OneDrive / 坚果云同步 <code>.library</code>，建议在确认整理结果满意后定期手动清理 <code>.eagle-ai-safety/items/</code> 旧快照（保留 <code>annotations/</code> 即可）。如需撤回最近一次整理，开发者控制台调用 <code>EagleDailyOrganizer.rollbackLastRun()</code> 即可从备份一键还原。</p>
+      </details>
+      <details>
+        <summary>支持 Windows 吗？</summary>
+        <p>插件按跨平台规范构建（<code>platform: all</code>），已针对 Windows 换行符校验、文件锁与中文字体回退做了专门兼容，但作者目前主要在 macOS 完成实机验证；如在 Windows 遇到问题，欢迎前往 GitHub Issues 反馈。</p>
+      </details>
+    </section>
+
+    <footer class="footer-links">
+      <a href="设计规则编辑器.html">设计规则编辑器</a>
+      <a href="其他资料/完整使用说明.md">完整使用说明（Markdown）</a>
+      <a href="其他资料/设计规则V7.md">内置规则原文（Markdown）</a>
+      <a href="更新说明.txt">更新说明</a>
+    </footer>
+  </div>
+</body>
+</html>

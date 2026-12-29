@@ -1,0 +1,30 @@
+{
+  "id": "eagle-daily-organizer-share",
+  "version": "2.5.1",
+  "platform": "all",
+  "arch": "all",
+  "name": "每日整理",
+  "logo": "/logo.png",
+  "keywords": [
+    "AI",
+    "每日整理",
+    "设计分析",
+    "自动标签"
+  ],
+  "dependencies": [
+    "ai-sdk"
+  ],
+  "devTools": false,
+  "main": {
+    "serviceMode": true,
+    "url": "index.html",
+    "width": 600,
+    "height": 780,
+    "minWidth": 560,
+    "maxWidth": 720,
+    "minHeight": 680,
+    "resizable": true,
+    "multiple": false,
+    "runAfterInstall": false
+  }
+}
